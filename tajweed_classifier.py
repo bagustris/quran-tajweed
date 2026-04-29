@@ -18,6 +18,9 @@ def attributes_for(rule, txt, i, include_this=True, auxiliary_stream=None):
     end_i = start_i + 1
     while end_i < len(txt) and unicodedata.category(txt[end_i]) == "Mn" and txt[end_i] != "ٰ":
         end_i += 1
+    # Dagger alif (ٰ) following tatweel (ـ) is a letter extension — include it in the letter
+    if end_i < len(txt) and txt[end_i] == "ٰ" and txt[end_i - 1] == "ـ":
+        end_i += 1
 
     c = txt[i]
     c_ext = txt[start_i:end_i]
@@ -407,7 +410,7 @@ def label_ayah(params):
 if __name__ == "__main__":
     # Load rules from incredibly high-tech datastore.
     rule_trees = {}
-    rule_start_files = glob.glob("output/rule_trees/*.start.json")
+    rule_start_files = glob.glob("rule_trees/*.start.json")
     for start_file in rule_start_files:
         rule_name = os.path.basename(start_file).partition(".")[0]
         end_file = start_file.replace(".start.", ".end.")
