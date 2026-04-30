@@ -72,7 +72,7 @@
       "value": 0.5
     },
     "lt": {
-      "attribute": "0_base_is_noon",
+      "attribute": "0_base_is_ba",
       "gt": {
         "attribute": "0_has_implicit_sukoon",
         "gt": {

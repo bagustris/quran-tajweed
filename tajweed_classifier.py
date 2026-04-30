@@ -69,7 +69,7 @@ def attributes_for(rule, txt, i, include_this=True, auxiliary_stream=None):
                 "base_is_lathaweeyah_a": c_base in "ثذ",
                 "base_is_lathaweeyah_b": c_base in "ظذ",
                 "base_is_meem": c_base == "م",
-                "base_is_noon": c_base == "ب",
+                "base_is_ba": c_base == "ب",
                 "has_implicit_sukoon": not any(s in c_ext for s in "ًٌٍَُِْ"),
             })
     elif rule == "idghaam_mutaqaribayn":
@@ -84,7 +84,7 @@ def attributes_for(rule, txt, i, include_this=True, auxiliary_stream=None):
         if not include_this:
             res.update({
                 "has_implicit_sukoon": not any(s in c_ext for s in "ًٌٍَُِْ"),
-                "base_is_noon_rah": c_base in "لر",
+                "base_is_lam_rah": c_base in "لر",
             })
         if include_this:
             res.update({
@@ -414,10 +414,11 @@ if __name__ == "__main__":
     for start_file in rule_start_files:
         rule_name = os.path.basename(start_file).partition(".")[0]
         end_file = start_file.replace(".start.", ".end.")
-        rule_trees[rule_name] = {
-            "start": json2tree(json.load(open(start_file))),
-            "end": json2tree(json.load(open(end_file))),
-        }
+        with open(start_file) as sf, open(end_file) as ef:
+            rule_trees[rule_name] = {
+                "start": json2tree(json.load(sf)),
+                "end": json2tree(json.load(ef)),
+            }
 
     # Read in text to classify
     tasks = []
@@ -425,7 +426,10 @@ if __name__ == "__main__":
         line = line.split("|")
         if len(line) != 3:
             continue
-        tasks.append((int(line[0]), int(line[1]), line[2].strip(), rule_trees))
+        try:
+            tasks.append((int(line[0]), int(line[1]), line[2].strip(), rule_trees))
+        except ValueError:
+            continue
 
     # Perform classification.
     with multiprocessing.Pool() as p:

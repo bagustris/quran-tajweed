@@ -1,6 +1,3 @@
-### NOTE: This project is not actively maintained
-Please consider using the [Quran.com API](https://quran.api-docs.io/v4/quran/get-uthmani-script-of-ayah) instead.
-
 # quran-tajweed
 
 <img src="http://i.imgur.com/vGYW7ZY.png" width="323"/>
@@ -60,9 +57,27 @@ The `start` and `end` indices of each annotation refer to the Unicode codepoint 
 
 This data file is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/), while the original Tanzil.net text file linked above is made available under the [Tanzil.net terms of use](https://tanzil.net/download/).
 
-## Using the decision trees
+## Regenerating the annotations
 
-`tajweed_classifier.py` is a script that takes [Tanzil.net](http://tanzil.net/download) "Text (with aya numbers)"-style input via STDIN, and produces the tajweed JSON file (as described above) via STDOUT. It reads the decision trees from `rule_trees/*.json`. Note that the trees have been built to function best with the Madani text; they rely on the prescence of pronunciation markers (e.g. maddah) that may not be present in other texts.
+`tajweed_classifier.py` takes [Tanzil.net](http://tanzil.net/download) "Text (with aya numbers)"-style input via STDIN and produces the tajweed JSON file via STDOUT. It reads the decision trees from `rule_trees/*.json`.
+
+**Requirements:** Python 3 (no external dependencies — uses only the standard library).
+
+**Input format** — each line is pipe-delimited `surah|ayah|text`, e.g.:
+```
+1|1|بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ
+```
+
+**Usage:**
+```bash
+python tajweed_classifier.py < quran-uthmani.txt > output/tajweed.hafs.uthmani-pause-sajdah.json
+```
+
+Use the pinned Qur'an text linked in the section above. The classifier uses `multiprocessing.Pool` for parallel processing; on a modern machine expect it to finish in under a minute for the full Qur'an.
+
+> Note that the trees have been built to function best with the Madani text; they rely on the presence of pronunciation markers (e.g. maddah) that may not be present in other texts.
+
+## Using the decision trees
 
 ## Ruleset reference
 
