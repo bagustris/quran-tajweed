@@ -34,7 +34,7 @@ Features are extracted per character position within a sliding window. The attri
 
 - `0_<attr>` — the current character/letter
 - `-N_<attr>` — N letters behind (lookbehind)
-- `+N_<attr>` — N letters ahead (lookahead)
+- `N_<attr>` — N letters ahead (lookahead), with no plus sign, e.g. `1_has_explicit_sukoon`
 
 A "letter" is a base Unicode character plus any following combining diacritics (`Mn` category), except dagger alif (`ٰ`) which counts as its own base character. Context window sizes per rule are defined in `context_size_map` inside `exemplars_for`.
 
